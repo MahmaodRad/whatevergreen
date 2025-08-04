@@ -436,7 +436,7 @@ HD2500 doesn't work as a full-featured graphics card in macOS, but you can (and 
 
 >***Attention!*** If you are using a motherboard with a  [6-series](https://ark.intel.com/products/series/98461/Intel-6-Series-Chipsets) chipset, it is necessary to fake the `device-id` `3A1E0000` for `IMEI` and add ACPI table [SSDT-IMEI](https://github.com/acidanthera/OpenCorePkg/blob/master/Docs/AcpiSamples/Source/SSDT-IMEI.dsl)  
 ![ivy_imei](./Img/ivy_imei.png)  
-
+  
 ## Intel HD Graphics 4200-5200 ([Haswell](https://en.wikipedia.org/wiki/Haswell_(microarchitecture)) processors)  
 
 > Supported since OS X 10.9.x to macOS 12.x. On newer operating systems these are not supported. [But if you really want to - use OCLP.](https://github.com/dortania/OpenCore-Legacy-Patcher/)  
@@ -468,7 +468,7 @@ HD2500 doesn't work as a full-featured graphics card in macOS, but you can (and 
 | 0x0D260009  | mobile  | 1          | 99 MB               |
 | 0x0D26000E  | mobile  | 4          | 131 MB              |
 | 0x0D26000F  | mobile  | 1          | 131 MB              |
-  
+
 <details>
 <summary>Spoiler: Azul connectors</summary>
   
@@ -1035,7 +1035,7 @@ Mobile: 0, PipeCount: 2, PortCount: 2, FBMemoryCount: 2
 - `0x1612`
 - `0x162b`
 
-***Recommended framebuffers:*** 
+***Recommended framebuffers:***
 
 - Desktop:
   - `0x16220007` (default)
@@ -1075,7 +1075,7 @@ In addition to using the latest version of WhateverGreen, `AAPL,GfxYTile` with v
 | 0x193B0005  | mobile  | 4          | 35 MB               |
 | 0x191B0006  | mobile  | 1          | 39 MB               |
 | 0x19260007  | mobile  | 3          | 35 MB               |
- 
+
 <details>
 <summary>Spoiler: SKL connectors</summary>
   
@@ -1300,7 +1300,7 @@ Note, that without AAPL,ig-platform-id the following ID is assumed: 19120000
 - `0x193B`
 - `0x191B`
 
-***Recommended framebuffers:*** 
+***Recommended framebuffers:***
 
 - Desktop:
   - `0x19120000` (default)
@@ -1308,11 +1308,11 @@ Note, that without AAPL,ig-platform-id the following ID is assumed: 19120000
   - `0x19160000` (default)
 - Empty Framebuffer:
   - `0x19120001` (default)
-  
+
 ## Intel (U)HD Graphics 610-650 ([Kaby Lake](https://en.wikipedia.org/wiki/Kaby_Lake) and [Amber Lake Y](https://en.wikipedia.org/wiki/Kaby_Lake#List_of_8th_generation_Amber_Lake_Y_processors) processors)
 
 > Supported since macOS 10.12.6 (`UHD617 Amber Lake Y` supported since macOS 10.14.1)  
-
+  
 ***KBL/ABL framebuffer list:***
 
 | Framebuffer | Type    | Connectors | TOTAL STOLEN Memory |

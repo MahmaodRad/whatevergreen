@@ -958,7 +958,7 @@ bool IGFX::ReadDescriptorPatch::globalPageTableRead(void *hardwareGlobalPageTabl
 	//                    (and requests with supervisor-level privilege, if WPE=1 in the relevant extended-context-entry) to
 	//                    the memory region controlled by this entry. See a later section for access rights.
 	//                    GPU does not support Supervisor mode contexts.
-	// 0 P: Present       This bit must be “1” to point to a valid Page.
+	// 0 P: Present       This bit must be "1" to point to a valid Page.
 	//
 	// In 10.14.4b1 the return condition changed from (flags & 7U) != 0 to (flags & 1U) != 0. The change makes good sense to me, but
 	// it results in crashes on 10.14.4b1 on many ASUS Z170 and Z270 boards with connector-less IGPU framebuffer.
@@ -1479,6 +1479,7 @@ bool IGFX::loadPatchesFromDevice(IORegistryEntry *igpu, uint32_t currentFramebuf
 			framebufferPatchFlags.bits.FPFFramebufferMemorySize = WIOKit::getOSDataValue(igpu, "framebuffer-fbmem", framebufferPatch.fFramebufferMemorySize);
 			framebufferPatchFlags.bits.FPFUnifiedMemorySize = WIOKit::getOSDataValue(igpu, "framebuffer-unifiedmem", framebufferPatch.fUnifiedMemorySize);
 			framebufferPatchFlags.bits.FPFFramebufferCursorSize = WIOKit::getOSDataValue(igpu, "framebuffer-cursormem", fPatchCursorMemorySize);
+			framebufferPatchFlags.bits.FPFEuCount = WIOKit::getOSDataValue<uint32_t>(igpu, "framebuffer-eucount", framebufferPatch.fEuCount);
 
 			if (framebufferPatchFlags.value != 0)
 				hasFramebufferPatch = true;
@@ -1791,6 +1792,9 @@ bool IGFX::applyPlatformInformationListPatch(uint32_t framebufferId, T *platform
 	if (framebufferPatchFlags.bits.FPFUnifiedMemorySize)
 		frame->fUnifiedMemorySize = framebufferPatch.fUnifiedMemorySize;
 
+	if (framebufferPatchFlags.bits.FPFEuCount)
+		frame->fEuCount = framebufferPatch.fEuCount;
+
 	if (framebufferPatchFlags.value) {
 		DBGLOG("igfx", "patching framebufferId 0x%08X", frame->framebufferId);
 		DBGLOG("igfx", "mobile: 0x%08X", frame->fMobile);
@@ -1800,6 +1804,7 @@ bool IGFX::applyPlatformInformationListPatch(uint32_t framebufferId, T *platform
 		DBGLOG("igfx", "stolenMemorySize: 0x%08X", frame->fStolenMemorySize);
 		DBGLOG("igfx", "framebufferMemorySize: 0x%08X", frame->fFramebufferMemorySize);
 		DBGLOG("igfx", "unifiedMemorySize: 0x%08X", frame->fUnifiedMemorySize);
+		DBGLOG("igfx", "euCount: %u", frame->fEuCount);
 
 		r = true;
 	}

@@ -122,6 +122,7 @@ Read [FAQs](./Manual/) and avoid asking any questions. No support is provided fo
 | `igfxpavp=1` 		  | `igfxpavp` property on IGPU 	| Force enable PAVP output 	|
 | `igfxrpsc=1` 		 	| `rps-control` property on IGPU 	| Enable RPS control patch (improves IGPU performance) 	|
 | `igfxsnb=0` 		  | N/A 	| Disable IntelAccelerator name fix for Sandy Bridge CPUs 	|
+| `igfxeucount=N` 	| `framebuffer-eucount` property on IGPU 	| Patch EU count in framebuffer (useful for UHD 610/620 with 12 EUs) 	|
 
 ##### Backlight
 
